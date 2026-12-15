@@ -205,6 +205,9 @@ function pad2(n){return (n<10?"0":"")+n}
 function fmt(m){if(m>=1440)return "24:00";return pad2(Math.floor(m/60))+":"+pad2(m%60)}
 function dur(m){var h=Math.floor(m/60),mm=m%60;if(!h)return mm+" min";return h+" hr"+(mm?" "+mm+" min":"")}
 function uid(){return Math.random().toString(36).slice(2,9)}
+function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+// A "Drive ..." / "Travel ..." event is the journey itself, so its time counts towards the drive.
+function isTravel(e){return /^(drive|driving|travel)\b/i.test(e.title||"")}
 function dayOf(k){return DAYS.filter(function(d){return d.key===k})[0]}
 
 /* ---------- data ---------- */
@@ -287,13 +290,13 @@ function driveMinutes(a,b){
       .then(function(j){var s=j&&j.code==="Ok"&&j.routes&&j.routes[0]?j.routes[0].duration:null;var m=s==null?null:Math.max(1,Math.round(s/60));geoCache[k]=m;saveCache();return m});
   })});
 }
-function fillEstimate(g,a,b,gap){
+function fillEstimate(g,a,b,gap,travel){
   driveMinutes(a,b).then(function(m){
     var box=g.querySelector(".g2");
     if(m==null||!box||!g.isConnected)return;
     var tight=m>gap;
     box.className="g2"+(tight?" tight":"");
-    box.textContent="About "+dur(m)+" drive"+(tight?", longer than the gap":"")+" · estimate";
+    box.textContent="About "+dur(m)+" drive"+(tight?(travel?", longer than the time allowed":", longer than the gap"):"")+" · estimate";
   }).catch(function(){});
 }
 
@@ -332,10 +335,10 @@ function layoutDay(d,list){
     var prev=c.items.slice().sort(function(a,b){return endMin(a)-endMin(b)}).pop();
     var next=n.items[0];
     var a=c.end,b=n.start;
-    var places=!!(prev.place&&next.place);
+    var places=!!(prev.place&&next.place)&&norm(prev.place)!==norm(next.place);
     var need=(places?GAP_H:0)+Math.max(0,c.short);
     if(need>(b-a)*PX)stretches.push({a:a,b:b,n:need});
-    if(places)gaps.push({a:a,b:b,short:Math.max(0,c.short),prev:prev,next:next});
+    if(places)gaps.push({a:a,b:b,short:Math.max(0,c.short),prev:prev,next:next,travel:isTravel(prev)?endMin(prev)-toMin(prev.start):0});
   }
   function yAt(m,isStart){
     var y=PAD+(m-from*60)*PX;
@@ -381,7 +384,7 @@ function render(){
       var top=top0+Math.max(0,(avail-GAP_H)/2);
       var gapMin=g.b-g.a;
       var url="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(g.prev.place)+"&destination="+encodeURIComponent(g.next.place)+"&travelmode=driving";
-      h+='<div class="gap" style="top:'+top.toFixed(1)+'px;height:'+GAP_H+'px" data-a="'+esc(g.prev.place)+'" data-b="'+esc(g.next.place)+'" data-gap="'+gapMin+'">'+
+      h+='<div class="gap" style="top:'+top.toFixed(1)+'px;height:'+GAP_H+'px" data-a="'+esc(g.prev.place)+'" data-b="'+esc(g.next.place)+'" data-gap="'+(gapMin+g.travel)+'" data-travel="'+(g.travel?1:0)+'">'+
         '<div class="g1"><span class="free">'+(gapMin>0?dur(gapMin)+" free":"No gap")+'</span><a href="'+esc(url)+'" target="_blank" rel="noopener">Directions</a></div><div class="g2"></div></div>';
     });
     L.items.forEach(function(it){
@@ -406,7 +409,7 @@ function render(){
   var n=events.length;
   $("count").textContent=n?(n+(n===1?" event":" events")):"Nothing added yet · tap any time slot to add an event";
   $("clearBtn").style.visibility=n?"visible":"hidden";
-  document.querySelectorAll(".gap[data-a]").forEach(function(g){fillEstimate(g,g.dataset.a,g.dataset.b,+g.dataset.gap)});
+  document.querySelectorAll(".gap[data-a]").forEach(function(g){fillEstimate(g,g.dataset.a,g.dataset.b,+g.dataset.gap,g.dataset.travel==="1")});
   updateNow();updateBanner();
 }
 function updateNow(){
