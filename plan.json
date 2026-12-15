@@ -83,5 +83,48 @@
     "notes": "Ref 72BHVWS · 2 players · 18 holes · £100 · end time approx",
     "who": "Both",
     "type": "golf"
+  },
+  {
+    "id": "s4",
+    "day": "sat",
+    "start": "14:00",
+    "end": "14:30",
+    "title": "Drive back to Ryan's",
+    "place": "Richmond Park Golf Course, Norstead Place, London SW15 3SA",
+    "notes": "To Faulkner House, W6 9BF via the A3 and Putney Bridge. About 16 min, 4.3 miles without traffic (estimate); 30 min allowed.",
+    "who": "Both",
+    "type": "travel"
+  },
+  {
+    "id": "s5",
+    "day": "sat",
+    "start": "14:30",
+    "end": "15:15",
+    "title": "Freshen up and change",
+    "place": "Faulkner House, Distillery Wharf, Regatta Lane, London W6 9BF",
+    "who": "Both",
+    "type": "stay"
+  },
+  {
+    "id": "s6",
+    "day": "sat",
+    "start": "15:15",
+    "end": "15:45",
+    "title": "Drive to Westfield",
+    "place": "Faulkner House, Distillery Wharf, Regatta Lane, London W6 9BF",
+    "notes": "To Westfield London, White City W12 7GF. About 10 min, 2 miles without traffic (estimate); 30 min allowed for Christmas traffic and parking.",
+    "who": "Both",
+    "type": "travel"
+  },
+  {
+    "id": "s7",
+    "day": "sat",
+    "start": "15:45",
+    "end": "18:30",
+    "title": "Shopping, Westfield London",
+    "place": "Westfield London, Ariel Way, London W12 7GF",
+    "notes": "End time approx",
+    "who": "Both",
+    "type": "other"
   }
 ]
