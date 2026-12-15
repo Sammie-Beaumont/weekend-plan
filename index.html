@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Weekend plan · Fri 18 – Sun 20 Dec</title>
+<style>
+:root{
+  --bg:#fafaf9; --ink:#1c1c1a; --ink2:#5c5c57; --ink3:#8d8d86; --line:#e6e5e1; --line2:#d4d3ce;
+  --accent:#3d5a6c; --accentSoft:#e7edf0; --warn:#9a5b1e; --warnSoft:#f6ece1; --paper:#fff;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141413; --ink:#ecebe7; --ink2:#a9a8a2; --ink3:#77766f; --line:#2a2a27; --line2:#3a3a36;
+    --accent:#8fb0c2; --accentSoft:#1f2a30; --warn:#d9a46b; --warnSoft:#2e2419; --paper:#1c1c1a; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.45}
+.wrap{max-width:640px;margin:0 auto;padding:20px 18px calc(110px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:8px 0 18px;border-bottom:1px solid var(--line)}
+h1{font-size:28px;line-height:1.15;margin:0;font-weight:650;letter-spacing:-0.02em}
+.sub{color:var(--ink2);margin-top:4px;font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid var(--line2);background:var(--paper);border-radius:10px;padding:9px 14px;font-size:15px;font-weight:550}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .btn.primary{color:#0f1417} }
+.btn.quiet{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn.danger{color:var(--warn)}
+.day{margin-top:26px}
+.dayhead{display:flex;align-items:baseline;justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:10px 0 8px;z-index:2;border-bottom:1px solid var(--line)}
+.dayhead h2{font-size:19px;margin:0;font-weight:650;letter-spacing:-0.01em}
+.dayhead .meta{font-size:13px;color:var(--ink3)}
+.tl{position:relative}
+.hour{display:flex;align-items:center;gap:12px;height:30px;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--ink3);font-size:13px;font-variant-numeric:tabular-nums}
+.hour .t{width:44px;flex:none}
+.hour .rule{flex:1;height:1px;background:var(--line)}
+.hour .plus{opacity:0;font-size:13px;color:var(--accent);transition:opacity .15s}
+.hour:hover .plus,.hour:focus-visible .plus{opacity:1}
+.ev{display:flex;gap:12px;width:100%;border:0;background:none;padding:6px 0;text-align:left}
+.ev .t{width:44px;flex:none;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;padding-top:9px;line-height:1.3}
+.ev .body{flex:1;min-width:0;border-left:3px solid var(--accent);background:var(--accentSoft);border-radius:0 8px 8px 0;padding:8px 12px}
+.ev .title{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.ev .when{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ev .place{font-size:14px;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere}
+.ev .notes{font-size:14px;color:var(--ink2);margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.gap{display:flex;gap:12px;padding:2px 0 4px}
+.gap .t{width:44px;flex:none}
+.gap .g{flex:1;font-size:13px;color:var(--ink2);border-left:1px dashed var(--line2);margin-left:1px;padding:4px 0 4px 13px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.gap .free{font-weight:600;color:var(--ink)}
+.gap .tight,.gap .over{color:var(--warn);font-weight:600}
+.gap a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.empty{color:var(--ink3);font-size:14px;margin:14px 0 0}
+.addbar{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);pointer-events:none}
+.addbar .in{max-width:640px;margin:0 auto;display:flex;justify-content:center}
+.addbar .btn{pointer-events:auto;padding:12px 22px;border-radius:999px}
+footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink3);font-size:13px}
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:100%;max-width:520px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,20,18,.45)}
+@media (max-width:560px){ dialog{margin:auto 0 0;max-width:none;border-radius:16px 16px 0 0} }
+.sheet{padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 14px;font-size:19px}
+label{display:block;font-size:13px;color:var(--ink2);margin:12px 0 5px;font-weight:550}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+textarea{min-height:70px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.row label{margin-top:12px}
+.err{color:var(--warn);font-size:14px;min-height:20px;margin-top:10px}
+.actions{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:8px}
+.actions .r{display:flex;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.show{opacity:1}
+.linkbox{display:none;margin-top:12px}
+.linkbox.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Weekend plan</h1>
+      <div class="sub">Fri 18 – Sun 20 Dec</div>
+    </div>
+    <button class="btn" id="shareBtn" type="button">Share</button>
+  </header>
+  <div class="linkbox" id="linkbox"><label for="linkOut">Copy this link</label><input id="linkOut" readonly></div>
+  <main id="days"></main>
+  <footer>
+    <span id="count"></span>
+    <button class="btn quiet" id="clearBtn" type="button">Clear plan</button>
+  </footer>
+</div>
+<div class="addbar"><div class="in"><button class="btn primary" id="addBtn" type="button">Add event</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="dlg">
+  <div class="sheet">
+    <h3 id="dlgTitle">Add event</h3>
+    <label for="fTitle">Title</label>
+    <input id="fTitle" autocomplete="off" maxlength="120">
+    <div class="row">
+      <div><label for="fDay">Day</label>
+        <select id="fDay"><option value="fri">Fri</option><option value="sat">Sat</option><option value="sun">Sun</option></select></div>
+      <div><label for="fStart">Start</label><input id="fStart" type="time" step="300"></div>
+      <div><label for="fEnd">End</label><input id="fEnd" type="time" step="300"></div>
+    </div>
+    <label for="fPlace">Place <span style="color:var(--ink3);font-weight:400">(address or postcode, optional)</span></label>
+    <input id="fPlace" autocomplete="off" maxlength="200">
+    <label for="fNotes">Notes <span style="color:var(--ink3);font-weight:400">(optional)</span></label>
+    <textarea id="fNotes" maxlength="1000"></textarea>
+    <div class="err" id="fErr"></div>
+    <div class="actions">
+      <button class="btn quiet danger" id="delBtn" type="button">Delete</button>
+      <div class="r">
+        <button class="btn" id="cancelBtn" type="button">Cancel</button>
+        <button class="btn primary" id="saveBtn" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+var KEY="weekend-plan-2026-12-18";
+var CACHE="weekend-plan-geo-cache";
+var DAYS=[
+  {key:"fri",label:"Friday 18 December",from:12,to:24},
+  {key:"sat",label:"Saturday 19 December",from:0,to:24},
+  {key:"sun",label:"Sunday 20 December",from:0,to:24}
+];
+var events=[];
+var editingId=null;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toMin(t){if(!t)return NaN;var p=t.split(":");return (+p[0])*60+(+p[1])}
+function endMin(e){var m=toMin(e.end);return m===0?1440:m}
+function fmt(m){if(m>=1440)return "24:00";var h=Math.floor(m/60),mm=m%60;return (h<10?"0":"")+h+":"+(mm<10?"0":"")+mm}
+function dur(m){var h=Math.floor(m/60),mm=m%60;if(!h)return mm+" min";return h+" hr"+(mm?" "+mm+" min":"")}
+function uid(){return Math.random().toString(36).slice(2,9)}
+
+function clean(list){
+  var out=[];
+  (Array.isArray(list)?list:[]).forEach(function(e){
+    if(!e||typeof e!=="object")return;
+    var d=["fri","sat","sun"].indexOf(e.day)>=0?e.day:null;
+    if(!d||!/^\d\d:\d\d$/.test(e.start||"")||!/^\d\d:\d\d$/.test(e.end||""))return;
+    out.push({id:String(e.id||uid()),title:String(e.title||"Untitled").slice(0,120),day:d,start:e.start,end:e.end,
+      place:String(e.place||"").slice(0,200),notes:String(e.notes||"").slice(0,1000)});
+  });
+  return out;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:1,events:events}))}catch(e){}}
+function loadLocal(){try{var j=JSON.parse(localStorage.getItem(KEY)||"null");return j?clean(j.events):[]}catch(e){return []}}
+
+// ---- share encoding: compact arrays -> JSON -> deflate-raw (if supported) -> base64url
+function b64url(bytes){var s="";for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function unb64url(str){str=str.replace(/-/g,"+").replace(/_/g,"/");while(str.length%4)str+="=";var s=atob(str),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
+function streamBytes(bytes,ts){return new Response(new Blob([bytes]).stream().pipeThrough(ts)).arrayBuffer().then(function(b){return new Uint8Array(b)})}
+function encodePlan(list){
+  var compact=list.map(function(e){return [e.day,e.start,e.end,e.title,e.place||"",e.notes||""]});
+  var bytes=new TextEncoder().encode(JSON.stringify({v:1,e:compact}));
+  if(typeof CompressionStream==="function"){
+    return streamBytes(bytes,new CompressionStream("deflate-raw")).then(function(z){return "z"+b64url(z)}).catch(function(){return "j"+b64url(bytes)});
+  }
+  return Promise.resolve("j"+b64url(bytes));
+}
+function decodePlan(s){
+  var kind=s.charAt(0),bytes=unb64url(s.slice(1));
+  var p=kind==="z"?streamBytes(bytes,new DecompressionStream("deflate-raw")):Promise.resolve(bytes);
+  return p.then(function(b){
+    var j=JSON.parse(new TextDecoder().decode(b));
+    return clean((j.e||[]).map(function(a){return {day:a[0],start:a[1],end:a[2],title:a[3],place:a[4],notes:a[5]}}));
+  });
+}
+
+// ---- drive-time estimates (OSM Nominatim + OSRM demo). Silent fallback to link only.
+var geoCache={};try{geoCache=JSON.parse(localStorage.getItem(CACHE)||"{}")||{}}catch(e){geoCache={}}
+function saveCache(){try{localStorage.setItem(CACHE,JSON.stringify(geoCache))}catch(e){}}
+var geoQueue=Promise.resolve();
+function geocode(q){
+  var k="g:"+q.trim().toLowerCase();
+  if(geoCache[k]!==undefined)return Promise.resolve(geoCache[k]);
+  // Nominatim asks for at most one request a second: queue them.
+  var job=geoQueue.then(function(){
+    if(geoCache[k]!==undefined)return geoCache[k];
+    function look(extra){
+      return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1"+extra+"&q="+encodeURIComponent(q),{headers:{"Accept":"application/json"}})
+        .then(function(r){if(!r.ok)throw 0;return r.json()});
+    }
+    return look("&countrycodes=gb").then(function(a){return a&&a[0]?a:look("")}).then(function(a){
+      var v=a&&a[0]?[+a[0].lon,+a[0].lat]:null;geoCache[k]=v;saveCache();return v;
+    });
+  });
+  geoQueue=job.then(function(){return new Promise(function(r){setTimeout(r,1100)})},function(){return new Promise(function(r){setTimeout(r,1100)})});
+  return job;
+}
+function driveMinutes(a,b){
+  var k="r:"+a.trim().toLowerCase()+"|"+b.trim().toLowerCase();
+  if(geoCache[k]!==undefined)return Promise.resolve(geoCache[k]);
+  return geocode(a).then(function(ga){return geocode(b).then(function(gb){
+    if(!ga||!gb)return null;
+    return fetch("https://router.project-osrm.org/route/v1/driving/"+ga[0]+","+ga[1]+";"+gb[0]+","+gb[1]+"?overview=false")
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(j){var s=j&&j.code==="Ok"&&j.routes&&j.routes[0]?j.routes[0].duration:null;var m=s==null?null:Math.max(1,Math.round(s/60));geoCache[k]=m;saveCache();return m});
+  })});
+}
+function fillEstimate(el,a,b,gap){
+  driveMinutes(a,b).then(function(m){
+    if(m==null||!el.isConnected)return;
+    var span=document.createElement("span");
+    span.className="est"+(gap>=0&&m>gap?" tight":"");
+    span.textContent="about "+dur(m)+" drive (estimate)"+(gap>=0&&m>gap?", longer than the gap":"");
+    el.insertBefore(span,el.querySelector("a"));
+  }).catch(function(){});
+}
+
+// ---- render
+function render(){
+  var root=$("days");root.innerHTML="";
+  DAYS.forEach(function(d){
+    var list=events.filter(function(e){return e.day===d.key}).sort(function(a,b){return toMin(a.start)-toMin(b.start)||endMin(a)-endMin(b)});
+    var sec=document.createElement("section");sec.className="day";sec.dataset.day=d.key;
+    sec.innerHTML='<div class="dayhead"><h2>'+d.label+'</h2><span class="meta">'+(d.key==="fri"?"from 12:00":"")+'</span></div>';
+    var tl=document.createElement("div");tl.className="tl";
+    // items: hour marks and events, ordered by time
+    var items=[];
+    for(var h=d.from;h<d.to;h++){
+      var m=h*60;
+      var inside=list.some(function(e){return toMin(e.start)<m&&endMin(e)>m});
+      if(!inside)items.push({k:m,o:0,type:"hour",m:m});
+    }
+    list.forEach(function(e,i){
+      items.push({k:toMin(e.start),o:1,type:"ev",e:e,i:i});
+    });
+    items.sort(function(a,b){return a.k-b.k||a.o-b.o});
+    var html="";
+    var prev=null;
+    items.forEach(function(it){
+      if(it.type==="hour"){
+        html+='<button type="button" class="hour" data-add="'+d.key+'" data-m="'+it.m+'" aria-label="Add event at '+fmt(it.m)+'"><span class="t">'+fmt(it.m)+'</span><span class="rule"></span><span class="plus">Add</span></button>';
+        return;
+      }
+      var e=it.e;
+      if(prev){
+        var gap=toMin(e.start)-endMin(prev);
+        var gtxt=gap>0?'<span class="free">'+dur(gap)+' free</span>':gap===0?'<span class="free">No gap</span>':'<span class="over">Overlaps by '+dur(-gap)+'</span>';
+        if(prev.place&&e.place){
+          var url="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(prev.place)+"&destination="+encodeURIComponent(e.place)+"&travelmode=driving";
+          html+='<div class="gap"><span class="t"></span><div class="g" data-a="'+esc(prev.place)+'" data-b="'+esc(e.place)+'" data-gap="'+gap+'">'+gtxt+'<a href="'+esc(url)+'" target="_blank" rel="noopener">Directions</a></div></div>';
+        }else if(gap!==0){
+          html+='<div class="gap"><span class="t"></span><div class="g">'+gtxt+'</div></div>';
+        }
+      }
+      html+='<button type="button" class="ev" data-id="'+esc(e.id)+'"><span class="t">'+esc(e.start)+'</span><span class="body">'+
+        '<div class="title">'+esc(e.title)+'</div>'+
+        '<div class="when">'+esc(e.start)+'–'+fmt(endMin(e))+' · '+dur(endMin(e)-toMin(e.start))+'</div>'+
+        (e.place?'<div class="place">'+esc(e.place)+'</div>':'')+
+        (e.notes?'<div class="notes">'+esc(e.notes)+'</div>':'')+
+        '</span></button>';
+      if(!prev||endMin(e)>endMin(prev))prev=e;
+    });
+    html+='<div class="hour" aria-hidden="true"><span class="t">'+fmt(d.to*60)+'</span><span class="rule"></span></div>';
+    tl.innerHTML=html;
+    sec.appendChild(tl);root.appendChild(sec);
+  });
+  var n=events.length;
+  $("count").textContent=n?(n+(n===1?" event":" events")):"Nothing added yet";
+  $("clearBtn").style.visibility=n?"visible":"hidden";
+  document.querySelectorAll(".gap .g[data-a]").forEach(function(g){fillEstimate(g,g.dataset.a,g.dataset.b,+g.dataset.gap)});
+}
+
+// ---- editor
+function openEditor(id,preset){
+  editingId=id||null;
+  var e=id?events.find(function(x){return x.id===id}):null;
+  $("dlgTitle").textContent=e?"Edit event":"Add event";
+  $("fTitle").value=e?e.title:"";
+  $("fDay").value=e?e.day:(preset&&preset.day)||"fri";
+  var s=e?e.start:(preset&&preset.m!=null?fmt(preset.m):($("fDay").value==="fri"?"12:00":"10:00"));
+  $("fStart").value=s;
+  $("fEnd").value=e?e.end:(toMin(s)+60>=1440?"00:00":fmt(toMin(s)+60));
+  $("fPlace").value=e?e.place:"";
+  $("fNotes").value=e?e.notes:"";
+  $("fErr").textContent="";
+  $("delBtn").style.visibility=e?"visible":"hidden";
+  var dlg=$("dlg");
+  if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
+  setTimeout(function(){$("fTitle").focus()},30);
+}
+function closeEditor(){var dlg=$("dlg");if(dlg.open){if(typeof dlg.close==="function")dlg.close();else dlg.removeAttribute("open")}editingId=null}
+function saveEditor(){
+  var t=$("fTitle").value.trim(),day=$("fDay").value,s=$("fStart").value,en=$("fEnd").value;
+  var err="";
+  if(!t)err="Add a title.";
+  else if(!s||!en)err="Add a start and end time.";
+  else{
+    var sm=toMin(s),em=toMin(en);if(em===0)em=1440;
+    if(day==="fri"&&sm<720)err="Friday events start from 12:00.";
+    else if(em<=sm)err="End time needs to be after the start (use 00:00 for midnight).";
+  }
+  if(err){$("fErr").textContent=err;return}
+  var data={title:t,day:day,start:s,end:en,place:$("fPlace").value.trim(),notes:$("fNotes").value.trim()};
+  if(editingId){var e=events.find(function(x){return x.id===editingId});if(e)Object.assign(e,data)}
+  else{data.id=uid();events.push(data)}
+  save();closeEditor();render();
+}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show")},2200)}
+
+function share(){
+  encodePlan(events).then(function(code){
+    var url=location.origin+location.pathname+"#p="+code;
+    var box=$("linkbox"),out=$("linkOut");
+    function fallback(){out.value=url;box.classList.add("show");out.focus();out.select();toast("Copy the link above")}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(url).then(function(){box.classList.remove("show");out.value=url;toast("Link copied")},fallback);
+    }else fallback();
+  });
+}
+
+// ---- wire up
+$("addBtn").addEventListener("click",function(){openEditor(null)});
+$("shareBtn").addEventListener("click",share);
+$("saveBtn").addEventListener("click",saveEditor);
+$("cancelBtn").addEventListener("click",closeEditor);
+$("delBtn").addEventListener("click",function(){
+  if(!editingId)return;
+  if(!confirm("Delete this event?"))return;
+  events=events.filter(function(x){return x.id!==editingId});save();closeEditor();render();
+});
+$("clearBtn").addEventListener("click",function(){if(confirm("Clear the whole plan on this phone?")){events=[];save();render()}});
+$("dlg").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"){e.preventDefault();saveEditor()}});
+$("dlg").addEventListener("click",function(e){if(e.target===this)closeEditor()});
+$("fDay").addEventListener("change",function(){if(this.value==="fri"&&toMin($("fStart").value)<720){$("fStart").value="12:00";if(toMin($("fEnd").value)<=720&&$("fEnd").value!=="00:00")$("fEnd").value="13:00"}});
+$("days").addEventListener("click",function(e){
+  var ev=e.target.closest(".ev");if(ev){openEditor(ev.dataset.id);return}
+  var h=e.target.closest("button.hour");if(h){openEditor(null,{day:h.dataset.add,m:+h.dataset.m})}
+});
+
+function boot(){
+  var m=location.hash.match(/[#&]p=([A-Za-z0-9_-]+)/);
+  if(m){
+    decodePlan(m[1]).then(function(list){
+      events=list;save();
+      history.replaceState(null,"",location.pathname+location.search);
+      render();toast("Plan loaded from link");
+    }).catch(function(){events=loadLocal();render();toast("That link could not be read")});
+  }else{events=loadLocal();render()}
+}
+window.addEventListener("hashchange",function(){if(/[#&]p=/.test(location.hash))boot()});
+boot();
+})();
+</script>
+</body>
+</html>
