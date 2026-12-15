@@ -13,7 +13,7 @@
     "id": "f2",
     "day": "fri",
     "start": "19:30",
-    "end": "20:00",
+    "end": "20:30",
     "title": "Pick up Pleam and his stuff",
     "place": "Sherfield Close, Reading RG2 7HL",
     "who": "Both"
@@ -21,8 +21,8 @@
   {
     "id": "f3",
     "day": "fri",
-    "start": "20:00",
-    "end": "21:15",
+    "start": "20:30",
+    "end": "21:45",
     "title": "Drive to Ryan's",
     "place": "Sherfield Close, Reading RG2 7HL",
     "notes": "To Faulkner House, W6 9BF via the M4 and A4. About 52 min without traffic (estimate), plus a buffer.",
@@ -31,7 +31,7 @@
   {
     "id": "f4",
     "day": "fri",
-    "start": "21:15",
+    "start": "21:45",
     "end": "00:00",
     "title": "Ryan's",
     "place": "Faulkner House, Distillery Wharf, Regatta Lane, London W6 9BF",
