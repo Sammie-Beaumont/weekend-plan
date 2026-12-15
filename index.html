@@ -117,6 +117,8 @@ label{display:block;font-size:13px;color:var(--ink2);margin:14px 0 5px;font-weig
 input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
 textarea{min-height:64px;resize:vertical}
+.chk{display:flex;align-items:center;gap:8px;font-weight:450;margin-top:10px}
+.chk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .err{color:var(--warn);font-size:14px;min-height:20px;margin-top:10px}
@@ -181,6 +183,7 @@ textarea{min-height:64px;resize:vertical}
     </div>
     <label for="fPlace">Place <span class="opt">(address or postcode, optional)</span></label>
     <input id="fPlace" autocomplete="off" maxlength="200">
+    <label class="chk"><input type="checkbox" id="fWalk"> Walking distance from the previous event (no drive)</label>
     <div class="row2">
       <div><label for="fType">Type</label>
         <select id="fType"><option value="">Auto (from title)</option><option value="travel">Travel</option><option value="food">Food</option><option value="golf">Golf / activity</option><option value="stay">Stay</option><option value="other">Other</option></select></div>
@@ -228,6 +231,9 @@ function fmt(m){if(m>=1440)return "24:00";return pad2(Math.floor(m/60))+":"+pad2
 function dur(m){var h=Math.floor(m/60),mm=m%60;if(!h)return mm+" min";return h+" hr"+(mm?" "+mm+" min":"")}
 function uid(){return Math.random().toString(36).slice(2,9)}
 function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function pcOf(s){var m=String(s||"").toUpperCase().match(/\b([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})\b/);return m?m[1]+m[2]:""}
+// Same place, or next door: identical text or the same full UK postcode.
+function samePlace(a,b){if(norm(a)===norm(b))return true;var x=pcOf(a);return !!x&&x===pcOf(b)}
 function dayOf(k){return DAYS.filter(function(d){return d.key===k})[0]}
 function isType(t){return TYPES.some(function(x){return x[0]===t})}
 function guessType(title){
@@ -253,12 +259,12 @@ function clean(list){
     if(!(s>=0&&s<1440&&en>s&&en<=1440))return;
     out.push({id:String(e.id||uid()),title:String(e.title||"Untitled").slice(0,120),day:d,start:e.start,end:e.end,
       place:String(e.place||"").slice(0,200),notes:String(e.notes||"").slice(0,1000),
-      who:WHO.indexOf(e.who)>=0?e.who:"",type:isType(e.type)?e.type:""});
+      who:WHO.indexOf(e.who)>=0?e.who:"",type:isType(e.type)?e.type:"",walk:e.walk===true});
   });
   return out;
 }
 function sig(list){
-  return JSON.stringify(list.map(function(e){return [e.day,e.start,e.end,e.title,e.place||"",e.notes||"",e.who||"",e.type||""].join("|")}).sort());
+  return JSON.stringify(list.map(function(e){return [e.day,e.start,e.end,e.title,e.place||"",e.notes||"",e.who||"",e.type||"",e.walk?"w":""].join("|")}).sort());
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify({v:2,events:events,seen:seen}))}catch(e){}}
 function readStore(){
@@ -272,7 +278,7 @@ function b64url(bytes){var s="";for(var i=0;i<bytes.length;i++)s+=String.fromCha
 function unb64url(str){str=str.replace(/-/g,"+").replace(/_/g,"/");while(str.length%4)str+="=";var s=atob(str),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
 function streamBytes(bytes,ts){return new Response(new Blob([bytes]).stream().pipeThrough(ts)).arrayBuffer().then(function(b){return new Uint8Array(b)})}
 function encodePlan(list){
-  var compact=list.map(function(e){return [e.day,e.start,e.end,e.title,e.place||"",e.notes||"",e.who||"",e.type||""]});
+  var compact=list.map(function(e){return [e.day,e.start,e.end,e.title,e.place||"",e.notes||"",e.who||"",e.type||"",e.walk?1:0]});
   var bytes=new TextEncoder().encode(JSON.stringify({v:1,e:compact}));
   if(typeof CompressionStream==="function"){
     return streamBytes(bytes,new CompressionStream("deflate-raw")).then(function(z){return "z"+b64url(z)}).catch(function(){return "j"+b64url(bytes)});
@@ -284,7 +290,7 @@ function decodePlan(s){
   var p=kind==="z"?streamBytes(bytes,new DecompressionStream("deflate-raw")):Promise.resolve(bytes);
   return p.then(function(b){
     var j=JSON.parse(new TextDecoder().decode(b));
-    return clean((j.e||[]).map(function(a){return {day:a[0],start:a[1],end:a[2],title:a[3],place:a[4],notes:a[5],who:a[6],type:a[7]}}));
+    return clean((j.e||[]).map(function(a){return {day:a[0],start:a[1],end:a[2],title:a[3],place:a[4],notes:a[5],who:a[6],type:a[7],walk:a[8]===1}}));
   });
 }
 
@@ -349,10 +355,10 @@ function layoutDay(d,list){
     var c=clusters[i],n=clusters[i+1];
     var prev=c.items.slice().sort(function(x,y){return endMin(x)-endMin(y)}).pop(),next=n.items[0];
     if(isTravel(prev)){
-      if(prev.place&&next.place&&norm(prev.place)!==norm(next.place))dest[prev.id]={to:next.place,window:n.start-toMin(prev.start)};
+      if(prev.place&&next.place&&!samePlace(prev.place,next.place)&&!next.walk)dest[prev.id]={to:next.place,window:n.start-toMin(prev.start)};
       continue;
     }
-    if(prev.place&&next.place&&norm(prev.place)!==norm(next.place)){
+    if(prev.place&&next.place&&!samePlace(prev.place,next.place)&&!next.walk){
       journeys.push({ci:i,a:c.end,b:n.start,from:prev.place,to:next.place,est:cachedEst(prev.place,next.place)});
     }
   }
@@ -494,6 +500,7 @@ function openEditor(id,preset){
   $("fEnd").value=e?e.end:(toMin(s)+60>=1440?"00:00":fmt(toMin(s)+60));
   $("fPlace").value=e?e.place:"";
   $("fType").value=e?(e.type||""):"";
+  $("fWalk").checked=e?!!e.walk:false;
   $("fWho").value=e?(e.who||""):"";
   $("fNotes").value=e?e.notes:"";
   $("fErr").textContent="";
@@ -514,7 +521,7 @@ function saveEditor(){
     else if(em<=sm)err="End time needs to be after the start (use 00:00 for midnight).";
   }
   if(err){$("fErr").textContent=err;return}
-  var data={title:t,day:day,start:s,end:en,place:$("fPlace").value.trim(),type:$("fType").value,who:$("fWho").value,notes:$("fNotes").value.trim()};
+  var data={title:t,day:day,start:s,end:en,place:$("fPlace").value.trim(),type:$("fType").value,walk:$("fWalk").checked,who:$("fWho").value,notes:$("fNotes").value.trim()};
   if(editingId){var e=events.filter(function(x){return x.id===editingId})[0];if(e)Object.assign(e,data)}
   else{data.id=uid();events.push(data)}
   activeDay=day;save();closeEditor();render();
