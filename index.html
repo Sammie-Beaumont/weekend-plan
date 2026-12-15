@@ -262,11 +262,14 @@ function geocode(q){
   if(geoCache[k]!==undefined)return Promise.resolve(geoCache[k]);
   var job=geoQueue.then(function(){
     if(geoCache[k]!==undefined)return geoCache[k];
-    function look(extra){
-      return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1"+extra+"&q="+encodeURIComponent(q),{headers:{"Accept":"application/json"}})
+    function look(extra,qq){
+      return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1"+extra+"&q="+encodeURIComponent(qq||q),{headers:{"Accept":"application/json"}})
         .then(function(r){if(!r.ok)throw 0;return r.json()});
     }
-    return look("&countrycodes=gb").then(function(a){return a&&a[0]?a:look("")}).then(function(a){
+    // Full address first, then the UK postcode on its own (Nominatim often misses house names), then worldwide.
+    var pc=(q.toUpperCase().match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)||[])[0];
+    return look("&countrycodes=gb").then(function(a){return a&&a[0]?a:(pc?look("&countrycodes=gb",pc):[])})
+      .then(function(a){return a&&a[0]?a:look("")}).then(function(a){
       var v=a&&a[0]?[+a[0].lon,+a[0].lat]:null;geoCache[k]=v;saveCache();return v;
     });
   });
