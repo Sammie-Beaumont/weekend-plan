@@ -7,7 +7,8 @@
     "title": "Drive to Reading",
     "place": "2 Southfarm Cottages, DL10 6HH",
     "notes": "To Pleam's, Sherfield Close, Reading RG2 7HL. 5 hr 30 allowed. About 4 hr 45 without traffic (estimate).",
-    "who": "Sammie"
+    "who": "Sammie",
+    "type": "travel"
   },
   {
     "id": "f2",
@@ -16,7 +17,8 @@
     "end": "20:30",
     "title": "Pick up Pleam and his stuff",
     "place": "Sherfield Close, Reading RG2 7HL",
-    "who": "Both"
+    "who": "Both",
+    "type": "other"
   },
   {
     "id": "f3",
@@ -26,7 +28,8 @@
     "title": "Drive to Ryan's",
     "place": "Sherfield Close, Reading RG2 7HL",
     "notes": "To Faulkner House, W6 9BF via the M4 and A4. About 52 min without traffic (estimate), plus a buffer.",
-    "who": "Both"
+    "who": "Both",
+    "type": "travel"
   },
   {
     "id": "f4",
@@ -35,7 +38,8 @@
     "end": "00:00",
     "title": "Ryan's",
     "place": "Faulkner House, Distillery Wharf, Regatta Lane, London W6 9BF",
-    "who": "Both"
+    "who": "Both",
+    "type": "stay"
   },
   {
     "id": "s1",
@@ -44,7 +48,8 @@
     "end": "09:00",
     "title": "Breakfast",
     "place": "Unit E, Distillery Wharf, Fulham Reach, London W6 9BF",
-    "who": "Both"
+    "who": "Both",
+    "type": "food"
   },
   {
     "id": "s2",
@@ -53,8 +58,19 @@
     "end": "09:30",
     "title": "Drive to Richmond Park Golf",
     "place": "Unit E, Distillery Wharf, Fulham Reach, London W6 9BF",
-    "notes": "Via Putney Bridge and the A3 (Hammersmith Bridge is closed to cars). About 17 min without traffic (estimate); 30 min allowed for Saturday traffic. Aim to arrive about 09:30.",
-    "who": "Both"
+    "notes": "Via Putney Bridge and the A3 (Hammersmith Bridge is closed to cars). About 17 min without traffic (estimate); 30 min allowed for Saturday traffic.",
+    "who": "Both",
+    "type": "travel"
+  },
+  {
+    "id": "s2b",
+    "day": "sat",
+    "start": "09:30",
+    "end": "09:50",
+    "title": "Arrive, check in and warm up",
+    "place": "Richmond Park Golf Course, Norstead Place, London SW15 3SA",
+    "who": "Both",
+    "type": "golf"
   },
   {
     "id": "s3",
@@ -64,6 +80,7 @@
     "title": "Golf, Richmond Park (Prince's 1st)",
     "place": "Richmond Park Golf Course, Norstead Place, London SW15 3SA",
     "notes": "Ref 72BHVWS · 2 players · 18 holes · £100 · end time approx",
-    "who": "Both"
+    "who": "Both",
+    "type": "golf"
   }
 ]
