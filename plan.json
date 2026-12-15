@@ -126,5 +126,16 @@
     "notes": "End time approx",
     "who": "Both",
     "type": "other"
+  },
+  {
+    "id": "s8",
+    "day": "sat",
+    "start": "20:45",
+    "end": "22:15",
+    "title": "Dinner, Flat Iron Westfield",
+    "place": "Westfield London, Ariel Way, London W12 7GF",
+    "notes": "Table for 4 at 20:45 · booked under Sammie Beaumont · end time approx",
+    "who": "Both",
+    "type": "food"
   }
 ]
