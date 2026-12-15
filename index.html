@@ -9,24 +9,37 @@
 <style>
 :root{
   --bg:#f7f7f5; --paper:#ffffff; --ink:#18181a; --ink2:#55555a; --ink3:#8b8b90;
-  --line:#e4e4e0; --line2:#d3d3ce; --accent:#35566b; --accentSoft:#e4ecf0; --accentInk:#ffffff;
-  --warn:#9a5b1e;
+  --line:#e4e4e0; --line2:#d3d3ce; --accent:#35566b; --accentInk:#ffffff; --warn:#9a5b1e;
+  --travel:#4f7090; --travelT:#e8eef3;
+  --food:#a87a35;   --foodT:#f5eee2;
+  --golf:#5c8259;   --golfT:#e8f0e6;
+  --stay:#7d6283;   --stayT:#f0eaf1;
+  --other:#85857f;  --otherT:#efefec;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#111112; --paper:#1a1a1c; --ink:#efeeea; --ink2:#a9a9ad; --ink3:#78787d;
-    --line:#26262a; --line2:#37373c; --accent:#8fb2c6; --accentSoft:#1d2a31; --accentInk:#0e1316; --warn:#dca56a; }
+    --line:#26262a; --line2:#37373c; --accent:#8fb2c6; --accentInk:#0e1316; --warn:#dca56a;
+    --travel:#8daecb; --travelT:#1c2731;
+    --food:#d4a862;   --foodT:#2c251a;
+    --golf:#8fbb8b;   --golfT:#1d2a1d;
+    --stay:#bc9fc2;   --stayT:#2a2130;
+    --other:#a0a09a;  --otherT:#232325; }
 }
+.t-travel{--bar:var(--travel);--tint:var(--travelT)}
+.t-food{--bar:var(--food);--tint:var(--foodT)}
+.t-golf{--bar:var(--golf);--tint:var(--golfT)}
+.t-stay{--bar:var(--stay);--tint:var(--stayT)}
+.t-other{--bar:var(--other);--tint:var(--otherT)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom))}
 
-/* header */
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:26px 0 18px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:26px 0 12px}
 h1{margin:0;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-0.03em}
-.sub{margin-top:6px;color:var(--ink2);font-size:15px;letter-spacing:.005em}
+.sub{margin-top:6px;color:var(--ink2);font-size:15px}
 .acts{display:flex;gap:8px;align-items:center}
 .btn{border:1px solid var(--line2);background:var(--paper);border-radius:10px;padding:9px 14px;font-size:15px;font-weight:550;line-height:1.2}
 .btn:active{transform:translateY(1px)}
@@ -36,21 +49,24 @@ h1{margin:0;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-0.03
 #addBtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;border-radius:999px;padding:13px 26px;font-size:16px;box-shadow:0 0 0 6px var(--bg)}
 #addBtn:active{transform:translateX(-50%) translateY(1px)}
 
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink3);padding:0 0 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:9px;height:9px;border-radius:2px;background:var(--bar);display:inline-block}
+.legend i.dash{background:transparent;border:1px dashed var(--travel);width:11px;height:9px}
+
 .banner{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border-left:2px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 14px;font-size:14px;color:var(--ink2)}
 .banner[hidden]{display:none}
 .link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-size:14px;font-weight:550}
 .link.dim{color:var(--ink3);font-weight:450}
 
-/* day switcher (phones) */
 .tabs{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-bottom:1px solid var(--line);margin:0 -18px;padding:0 18px}
-.tab{position:relative;background:none;border:0;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:0;color:var(--ink3)}
+.tab{position:relative;background:none;border:0;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;color:var(--ink3)}
 .tab .d{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:650}
 .tab .n{font-size:24px;line-height:1.15;font-weight:650;font-variant-numeric:tabular-nums;color:var(--ink2);letter-spacing:-0.02em}
 .tab .c{font-size:11px;height:14px;line-height:14px}
 .tab[aria-selected="true"] .d,.tab[aria-selected="true"] .n{color:var(--ink)}
 .tab[aria-selected="true"]::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
 
-/* days */
 .days{display:block}
 .day{display:none;padding-top:18px}
 .day.active{display:block}
@@ -60,49 +76,49 @@ h1{margin:0;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-0.03
 .dh .dm{font-size:13px;color:var(--ink3)}
 .early{margin:0 0 6px 56px}
 
-/* timeline */
 .tl{position:relative;cursor:copy}
 .hl{position:absolute;left:0;right:0;height:0;pointer-events:none}
 .hl::after{content:"";position:absolute;left:52px;right:0;top:0;border-top:1px solid var(--line)}
 .hlab{position:absolute;left:0;top:-8px;width:44px;font-size:12px;line-height:16px;color:var(--ink3);font-variant-numeric:tabular-nums}
 .lane{position:absolute;left:56px;right:0;top:0;bottom:0;pointer-events:none}
 .lane>*{pointer-events:auto}
-.ev{position:absolute;text-align:left;border:0;border-left:3px solid var(--accent);background:var(--accentSoft);border-radius:4px 8px 8px 4px;padding:6px 10px;overflow:hidden;cursor:pointer;z-index:2;display:block}
+.ev{position:absolute;text-align:left;border-left:3px solid var(--bar);background:var(--tint);border-radius:4px 8px 8px 4px;padding:6px 10px;overflow:hidden;cursor:pointer;z-index:2}
 .ev:hover{filter:brightness(.97)}
 .ev:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.ev .l1,.ev .l2,.ev .l3{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .l1,.ev .l2,.ev .l3,.ev .l4{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev .l1{font-weight:650;font-size:15px;line-height:20px}
-.ev .l2,.ev .l3{font-size:13px;line-height:18px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ev .l2,.ev .l3,.ev .l4{font-size:13px;line-height:18px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .ev .nt{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:18px;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere}
 .ev .who{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:650;margin-left:6px}
-.ev.c{padding-top:4px;padding-bottom:4px}
-.ev.c .l1{font-size:14px;line-height:20px}
+.ev a,.jr a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-weight:550;white-space:nowrap}
+.ev .tight,.jr .over{color:var(--warn);font-weight:600}
+.ev.c{padding-top:4px;padding-bottom:4px;display:flex;align-items:center;gap:10px}
+.ev.c .l1{flex:1;min-width:0;font-size:14px;line-height:20px}
 .ev.c .tm{font-weight:450;color:var(--ink2);font-size:13px;margin-left:6px;font-variant-numeric:tabular-nums}
-.ev.c .pl{font-weight:450;color:var(--ink2);font-size:13px}
-.gap{position:absolute;left:0;right:4px;background:var(--bg);z-index:3;padding:6px 0 6px 14px;border-left:1px dashed var(--line2);margin-left:1px;display:flex;flex-direction:column;justify-content:center}
-.gap .g1{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px;line-height:20px}
-.gap .free{font-weight:650}
-.gap a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-size:13px;font-weight:550;white-space:nowrap}
-.gap .g2{font-size:12.5px;line-height:18px;color:var(--ink2);min-height:18px}
-.gap .g2.tight{color:var(--warn);font-weight:600}
+.ev.c a{font-size:13px;flex:none}
+.jr{position:absolute;left:0;right:4px;z-index:3;border:1px dashed var(--travel);border-left:3px solid var(--travel);border-radius:4px 8px 8px 4px;background:var(--bg);padding:2px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2);overflow:hidden}
+.jr .jl{min-width:0;line-height:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.jr .jl b{font-weight:650;color:var(--ink)}
+.jr.over{border-bottom:2px solid var(--warn)}
+.jr a{font-size:13px;flex:none}
 .now{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--accent);z-index:4;pointer-events:none}
 .now::before{content:"";position:absolute;left:49px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .now span{position:absolute;left:0;top:-10px;width:46px;font-size:11.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;background:var(--bg);line-height:16px}
 
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink3);font-size:13px}
 
-/* editor */
 dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:100%;max-width:520px;border-radius:18px;box-shadow:0 12px 48px rgba(0,0,0,.28)}
 dialog::backdrop{background:rgba(10,10,12,.5)}
-@media (max-width:640px){ dialog{margin:auto 0 0;max-width:none;border-radius:18px 18px 0 0} }
+@media (max-width:640px){ dialog{margin:auto 0 0;max-width:none;border-radius:18px 18px 0 0;max-height:92vh} }
 .sheet{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
 .sheet h3{margin:0 0 6px;font-size:20px;letter-spacing:-0.01em}
 label{display:block;font-size:13px;color:var(--ink2);margin:14px 0 5px;font-weight:550}
 .opt{color:var(--ink3);font-weight:400}
 input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
-textarea{min-height:70px;resize:vertical}
+textarea{min-height:64px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .err{color:var(--warn);font-size:14px;min-height:20px;margin-top:10px}
 .actions{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:6px}
 .actions .r{display:flex;gap:10px}
@@ -111,12 +127,12 @@ textarea{min-height:70px;resize:vertical}
 .linkbox{display:none;margin:0 0 14px}
 .linkbox.show{display:block}
 
-/* desktop: all three days at once */
 @media (min-width:900px){
   .wrap{padding-bottom:60px}
   .tabs{display:none}
-  .top{padding-top:40px;padding-bottom:26px}
+  .top{padding-top:40px;padding-bottom:14px}
   h1{font-size:40px}
+  .legend{padding-bottom:20px}
   .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;border-top:1px solid var(--line)}
   .day,.day.active{display:block;padding-top:22px}
   #addBtn{position:static;transform:none;box-shadow:none;padding:9px 18px;font-size:15px;border-radius:10px}
@@ -137,6 +153,7 @@ textarea{min-height:70px;resize:vertical}
       <button class="btn primary" id="addBtn" type="button">Add event</button>
     </div>
   </header>
+  <div class="legend" id="legend" aria-label="Colour key"></div>
   <div class="linkbox" id="linkbox"><label for="linkOut">Copy this link</label><input id="linkOut" readonly></div>
   <div class="banner" id="banner" hidden>
     <span>A newer shared plan is available</span>
@@ -164,8 +181,12 @@ textarea{min-height:70px;resize:vertical}
     </div>
     <label for="fPlace">Place <span class="opt">(address or postcode, optional)</span></label>
     <input id="fPlace" autocomplete="off" maxlength="200">
-    <label for="fWho">Who <span class="opt">(optional)</span></label>
-    <select id="fWho"><option value="">Not set</option><option value="Sammie">Sammie</option><option value="Pleam">Pleam</option><option value="Both">Both</option></select>
+    <div class="row2">
+      <div><label for="fType">Type</label>
+        <select id="fType"><option value="">Auto (from title)</option><option value="travel">Travel</option><option value="food">Food</option><option value="golf">Golf / activity</option><option value="stay">Stay</option><option value="other">Other</option></select></div>
+      <div><label for="fWho">Who <span class="opt">(optional)</span></label>
+        <select id="fWho"><option value="">Not set</option><option value="Sammie">Sammie</option><option value="Pleam">Pleam</option><option value="Both">Both</option></select></div>
+    </div>
     <label for="fNotes">Notes <span class="opt">(optional)</span></label>
     <textarea id="fNotes" maxlength="1000"></textarea>
     <div class="err" id="fErr"></div>
@@ -184,10 +205,11 @@ textarea{min-height:70px;resize:vertical}
 "use strict";
 var KEY="weekend-plan-2026-12-18";
 var CACHE="weekend-plan-geo-cache";
-var PX=64/60;      // pixels per minute on the timeline
+var PX=64/60;      // pixels per minute
 var PAD=14;        // space above the first hour line
-var GAP_H=52;      // height of a travel gap row
+var DRIVE_H=38;    // smallest drive block
 var WHO=["Sammie","Pleam","Both"];
+var TYPES=[["travel","Travel"],["food","Food"],["golf","Golf / activity"],["stay","Stay"],["other","Other"]];
 var DAYS=[
   {key:"fri",short:"Fri",num:"18",long:"Friday",date:"18 December",from:12,iso:"2026-12-18"},
   {key:"sat",short:"Sat",num:"19",long:"Saturday",date:"19 December",from:7,iso:"2026-12-19"},
@@ -206,9 +228,19 @@ function fmt(m){if(m>=1440)return "24:00";return pad2(Math.floor(m/60))+":"+pad2
 function dur(m){var h=Math.floor(m/60),mm=m%60;if(!h)return mm+" min";return h+" hr"+(mm?" "+mm+" min":"")}
 function uid(){return Math.random().toString(36).slice(2,9)}
 function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
-// A "Drive ..." / "Travel ..." event is the journey itself, so its time counts towards the drive.
-function isTravel(e){return /^(drive|driving|travel)\b/i.test(e.title||"")}
 function dayOf(k){return DAYS.filter(function(d){return d.key===k})[0]}
+function isType(t){return TYPES.some(function(x){return x[0]===t})}
+function guessType(title){
+  var t=String(title||"").toLowerCase().trim();
+  if(/^(drive|driving|travel|train|flight|taxi|uber)\b/.test(t))return "travel";
+  if(/\b(breakfast|brunch|lunch|dinner|supper|tea|meal|food|drinks?|pub|bar|restaurant|coffee|cafe)\b/.test(t))return "food";
+  if(/\b(golf|tee|round|range|football|footy|match|gym|swim|run|walk|ski|game|warm up|check in|activity)\b/.test(t))return "golf";
+  if(/\b(stay|hotel|accommodation|airbnb|sleep|overnight)\b/.test(t)||/'s$/.test(t))return "stay";
+  return "other";
+}
+function typeOf(e){return isType(e.type)?e.type:guessType(e.title)}
+function isTravel(e){return typeOf(e)==="travel"}
+function mapsUrl(a,b){return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(a)+"&destination="+encodeURIComponent(b)+"&travelmode=driving"}
 
 /* ---------- data ---------- */
 function clean(list){
@@ -221,12 +253,12 @@ function clean(list){
     if(!(s>=0&&s<1440&&en>s&&en<=1440))return;
     out.push({id:String(e.id||uid()),title:String(e.title||"Untitled").slice(0,120),day:d,start:e.start,end:e.end,
       place:String(e.place||"").slice(0,200),notes:String(e.notes||"").slice(0,1000),
-      who:WHO.indexOf(e.who)>=0?e.who:""});
+      who:WHO.indexOf(e.who)>=0?e.who:"",type:isType(e.type)?e.type:""});
   });
   return out;
 }
 function sig(list){
-  return JSON.stringify(list.map(function(e){return [e.day,e.start,e.end,e.title,e.place||"",e.notes||"",e.who||""].join("|")}).sort());
+  return JSON.stringify(list.map(function(e){return [e.day,e.start,e.end,e.title,e.place||"",e.notes||"",e.who||"",e.type||""].join("|")}).sort());
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify({v:2,events:events,seen:seen}))}catch(e){}}
 function readStore(){
@@ -235,12 +267,12 @@ function readStore(){
   catch(e){return {has:false,events:[],seen:null}}
 }
 
-/* ---------- share link: compact JSON -> deflate-raw (if available) -> base64url ---------- */
+/* ---------- share link ---------- */
 function b64url(bytes){var s="";for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function unb64url(str){str=str.replace(/-/g,"+").replace(/_/g,"/");while(str.length%4)str+="=";var s=atob(str),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
 function streamBytes(bytes,ts){return new Response(new Blob([bytes]).stream().pipeThrough(ts)).arrayBuffer().then(function(b){return new Uint8Array(b)})}
 function encodePlan(list){
-  var compact=list.map(function(e){return [e.day,e.start,e.end,e.title,e.place||"",e.notes||"",e.who||""]});
+  var compact=list.map(function(e){return [e.day,e.start,e.end,e.title,e.place||"",e.notes||"",e.who||"",e.type||""]});
   var bytes=new TextEncoder().encode(JSON.stringify({v:1,e:compact}));
   if(typeof CompressionStream==="function"){
     return streamBytes(bytes,new CompressionStream("deflate-raw")).then(function(z){return "z"+b64url(z)}).catch(function(){return "j"+b64url(bytes)});
@@ -252,11 +284,11 @@ function decodePlan(s){
   var p=kind==="z"?streamBytes(bytes,new DecompressionStream("deflate-raw")):Promise.resolve(bytes);
   return p.then(function(b){
     var j=JSON.parse(new TextDecoder().decode(b));
-    return clean((j.e||[]).map(function(a){return {day:a[0],start:a[1],end:a[2],title:a[3],place:a[4],notes:a[5],who:a[6]}}));
+    return clean((j.e||[]).map(function(a){return {day:a[0],start:a[1],end:a[2],title:a[3],place:a[4],notes:a[5],who:a[6],type:a[7]}}));
   });
 }
 
-/* ---------- drive-time estimates (OpenStreetMap Nominatim + OSRM demo); silent fallback to the link ---------- */
+/* ---------- drive-time estimates (OpenStreetMap Nominatim + OSRM demo; no traffic) ---------- */
 var geoCache={};try{geoCache=JSON.parse(localStorage.getItem(CACHE)||"{}")||{}}catch(e){geoCache={}}
 function saveCache(){try{localStorage.setItem(CACHE,JSON.stringify(geoCache))}catch(e){}}
 var geoQueue=Promise.resolve();
@@ -269,7 +301,7 @@ function geocode(q){
       return fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1"+extra+"&q="+encodeURIComponent(qq||q),{headers:{"Accept":"application/json"}})
         .then(function(r){if(!r.ok)throw 0;return r.json()});
     }
-    // Full address first, then the UK postcode on its own (Nominatim often misses house names), then worldwide.
+    // Full address first, then the UK postcode on its own, then worldwide.
     var pc=(q.toUpperCase().match(/\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b/)||[])[0];
     return look("&countrycodes=gb").then(function(a){return a&&a[0]?a:(pc?look("&countrycodes=gb",pc):[])})
       .then(function(a){return a&&a[0]?a:look("")}).then(function(a){
@@ -280,65 +312,78 @@ function geocode(q){
   geoQueue=job.then(wait,wait);
   return job;
 }
+function routeKey(a,b){return "r:"+a.trim().toLowerCase()+"|"+b.trim().toLowerCase()}
+function cachedEst(a,b){var k=routeKey(a,b);return Object.prototype.hasOwnProperty.call(geoCache,k)?geoCache[k]:undefined}
 function driveMinutes(a,b){
-  var k="r:"+a.trim().toLowerCase()+"|"+b.trim().toLowerCase();
+  var k=routeKey(a,b);
   if(geoCache[k]!==undefined)return Promise.resolve(geoCache[k]);
   return geocode(a).then(function(ga){return geocode(b).then(function(gb){
-    if(!ga||!gb)return null;
+    if(!ga||!gb){geoCache[k]=null;saveCache();return null}
     return fetch("https://router.project-osrm.org/route/v1/driving/"+ga[0]+","+ga[1]+";"+gb[0]+","+gb[1]+"?overview=false")
       .then(function(r){if(!r.ok)throw 0;return r.json()})
       .then(function(j){var s=j&&j.code==="Ok"&&j.routes&&j.routes[0]?j.routes[0].duration:null;var m=s==null?null:Math.max(1,Math.round(s/60));geoCache[k]=m;saveCache();return m});
   })});
 }
-function fillEstimate(g,a,b,gap,travel){
-  driveMinutes(a,b).then(function(m){
-    var box=g.querySelector(".g2");
-    if(m==null||!box||!g.isConnected)return;
-    var tight=m>gap;
-    box.className="g2"+(tight?" tight":"");
-    box.textContent="About "+dur(m)+" drive"+(tight?(travel?", longer than the time allowed":", longer than the gap"):"")+" · estimate";
-  }).catch(function(){});
+var pending={},rerenderT=null;
+function wantEst(a,b){
+  var k=routeKey(a,b);
+  if(cachedEst(a,b)!==undefined||pending[k])return;
+  pending[k]=true;
+  driveMinutes(a,b).then(function(){delete pending[k];clearTimeout(rerenderT);rerenderT=setTimeout(render,250)},function(){delete pending[k]});
 }
 
-/* ---------- layout: events sized by duration, gaps squeezed in where they need room ---------- */
+/* ---------- layout: events and journeys sized by duration ---------- */
 function layoutDay(d,list){
   var minStart=list.length?Math.min.apply(null,list.map(function(e){return toMin(e.start)})):1440;
   var base=(d.key!=="fri"&&early[d.key])?0:d.from;
-  var from=Math.min(base,Math.floor(minStart/60));
-  var to=24;
+  var from=Math.min(base,Math.floor(minStart/60)),to=24;
   var clusters=[],cur=null;
   list.forEach(function(e){
     var s=toMin(e.start),en=endMin(e);
     if(cur&&s<cur.end){cur.items.push(e);cur.end=Math.max(cur.end,en)}
     else{cur={items:[e],start:s,end:en,short:0};clusters.push(cur)}
   });
+  // where each drive event goes, and journeys with no drive event
+  var dest={},journeys=[];
+  for(var i=0;i<clusters.length-1;i++){
+    var c=clusters[i],n=clusters[i+1];
+    var prev=c.items.slice().sort(function(x,y){return endMin(x)-endMin(y)}).pop(),next=n.items[0];
+    if(isTravel(prev)){
+      if(prev.place&&next.place&&norm(prev.place)!==norm(next.place))dest[prev.id]={to:next.place,window:n.start-toMin(prev.start)};
+      continue;
+    }
+    if(prev.place&&next.place&&norm(prev.place)!==norm(next.place)){
+      journeys.push({ci:i,a:c.end,b:n.start,from:prev.place,to:next.place,est:cachedEst(prev.place,next.place)});
+    }
+  }
   var items=[];
   clusters.forEach(function(c){
-    var lanes=[];
+    var lanes=[],mine=[];
     c.items.forEach(function(e){
       var s=toMin(e.start),en=endMin(e),lane=-1;
-      for(var i=0;i<lanes.length;i++){if(lanes[i]<=s){lane=i;break}}
+      for(var j=0;j<lanes.length;j++){if(lanes[j]<=s){lane=j;break}}
       if(lane<0){lane=lanes.length;lanes.push(0)}
       lanes[lane]=en;
       var realH=(en-s)*PX,compact=realH<44;
-      var minH=compact?28:12+18*(2+(e.place?1:0));
+      var minH=compact?28:12+18*(2+(e.place?1:0)+(dest[e.id]?1:0));
       var h=Math.max(realH,minH);
-      var it={e:e,s:s,en:en,lane:lane,lanes:1,h:h,compact:compact,minH:minH,realH:realH,cluster:c};
-      items.push(it);c.items[c.items.indexOf(e)]=e;
+      var it={e:e,s:s,en:en,lane:lane,lanes:1,h:h,compact:compact,minH:minH,dest:dest[e.id]||null};
+      items.push(it);mine.push(it);
       c.short=Math.max(c.short,s*PX+h-c.end*PX);
     });
-    items.filter(function(i){return i.cluster===c}).forEach(function(i){i.lanes=lanes.length});
+    mine.forEach(function(it){it.lanes=lanes.length});
   });
-  var stretches=[],gaps=[];
-  for(var i=0;i<clusters.length-1;i++){
-    var c=clusters[i],n=clusters[i+1];
-    var prev=c.items.slice().sort(function(a,b){return endMin(a)-endMin(b)}).pop();
-    var next=n.items[0];
-    var a=c.end,b=n.start;
-    var places=!!(prev.place&&next.place)&&norm(prev.place)!==norm(next.place);
-    var need=(places?GAP_H:0)+Math.max(0,c.short);
-    if(need>(b-a)*PX)stretches.push({a:a,b:b,n:need});
-    if(places)gaps.push({a:a,b:b,short:Math.max(0,c.short),prev:prev,next:next,travel:isTravel(prev)?endMin(prev)-toMin(prev.start):0});
+  var stretches=[];
+  for(var k=0;k<clusters.length-1;k++){
+    var cc=clusters[k],nn=clusters[k+1];
+    var a=cc.end,b=nn.start,gap=b-a,short=Math.max(0,cc.short);
+    var jr=journeys.filter(function(x){return x.ci===k})[0];
+    var need=short;
+    if(jr){
+      var jh=(jr.est>0)?Math.max(DRIVE_H,Math.min(jr.est,gap)*PX):DRIVE_H;
+      need+=jh;jr.short=short;
+    }
+    if(need>gap*PX)stretches.push({a:a,b:b,n:need});
   }
   function yAt(m,isStart){
     var y=PAD+(m-from*60)*PX;
@@ -349,7 +394,7 @@ function layoutDay(d,list){
     });
     return y;
   }
-  return {from:from,to:to,items:items,gaps:gaps,yAt:yAt,height:yAt(to*60,false)+PAD,clusters:clusters};
+  return {from:from,to:to,items:items,journeys:journeys,yAt:yAt,height:yAt(to*60,false)+PAD};
 }
 
 function nowInfo(){
@@ -375,31 +420,40 @@ function render(){
     }
     h+='<div class="tl" data-day="'+d.key+'" style="height:'+Math.ceil(L.height)+'px">';
     for(var hr=L.from;hr<=L.to;hr++){
-      h+='<div class="hl" style="top:'+L.yAt(hr*60,false).toFixed(1)+'px"><span class="hlab">'+pad2(hr%24===0&&hr>0?24:hr)+':00</span></div>';
+      h+='<div class="hl" style="top:'+L.yAt(hr*60,false).toFixed(1)+'px"><span class="hlab">'+pad2(hr)+':00</span></div>';
     }
     h+='<div class="lane">';
-    L.gaps.forEach(function(g){
-      var top0=L.yAt(g.a,false)+g.short;
-      var avail=L.yAt(g.b,true)-top0;
-      var top=top0+Math.max(0,(avail-GAP_H)/2);
-      var gapMin=g.b-g.a;
-      var url="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(g.prev.place)+"&destination="+encodeURIComponent(g.next.place)+"&travelmode=driving";
-      h+='<div class="gap" style="top:'+top.toFixed(1)+'px;height:'+GAP_H+'px" data-a="'+esc(g.prev.place)+'" data-b="'+esc(g.next.place)+'" data-gap="'+(gapMin+g.travel)+'" data-travel="'+(g.travel?1:0)+'">'+
-        '<div class="g1"><span class="free">'+(gapMin>0?dur(gapMin)+" free":"No gap")+'</span><a href="'+esc(url)+'" target="_blank" rel="noopener">Directions</a></div><div class="g2"></div></div>';
+    L.journeys.forEach(function(j){
+      var gap=j.b-j.a,top=L.yAt(j.a,false)+j.short,zone=L.yAt(j.b,true)-top,hgt;
+      if(j.est>0&&j.est<gap)hgt=Math.min(zone,Math.max(DRIVE_H,L.yAt(j.a+j.est,false)-L.yAt(j.a,false)));
+      else if(j.est>0)hgt=zone;
+      else hgt=Math.min(zone,DRIVE_H);
+      var over=j.est>0&&j.est>gap?j.est-gap:0;
+      if(j.est===undefined)wantEst(j.from,j.to);
+      var label='<b>Drive</b>'+(j.est>0?' · about '+dur(j.est)+' (est.)':'')+(over?' <span class="over">· '+dur(over)+' over</span>':'');
+      h+='<div class="jr'+(over?' over':'')+'" style="top:'+top.toFixed(1)+'px;height:'+Math.max(hgt,24).toFixed(1)+'px" title="'+esc(j.from+" to "+j.to)+'"><span class="jl">'+label+'</span><a href="'+esc(mapsUrl(j.from,j.to))+'" target="_blank" rel="noopener">Directions</a></div>';
     });
     L.items.forEach(function(it){
-      var e=it.e,top=L.yAt(it.s,true);
+      var e=it.e,top=L.yAt(it.s,true),t=typeOf(e);
       var left=(100*it.lane/it.lanes),width=100/it.lanes;
+      var estTxt="",link="";
+      if(it.dest){
+        var est=cachedEst(e.place,it.dest.to);
+        if(est===undefined)wantEst(e.place,it.dest.to);
+        if(est>0){var tight=est>it.dest.window;estTxt='About '+dur(est)+' drive (est.)'+(tight?' <span class="tight">· longer than allowed</span>':'')}
+        link='<a href="'+esc(mapsUrl(e.place,it.dest.to))+'" target="_blank" rel="noopener">Directions</a>';
+      }
       var inner;
       if(it.compact){
-        inner='<span class="l1">'+esc(e.title)+'<span class="tm">'+e.start+(e.place?' · <span class="pl">'+esc(e.place)+'</span>':'')+'</span>'+(e.who?'<span class="who">'+esc(e.who)+'</span>':'')+'</span>';
+        inner='<span class="l1">'+esc(e.title)+'<span class="tm">'+e.start+(estTxt?' · '+estTxt.replace("About","about"):(e.place?' · '+esc(e.place):''))+'</span>'+(e.who?'<span class="who">'+esc(e.who)+'</span>':'')+'</span>'+link;
       }else{
         inner='<span class="l1">'+esc(e.title)+'</span><span class="l2">'+e.start+'–'+fmt(it.en)+' · '+dur(it.en-it.s)+(e.who?'<span class="who">'+esc(e.who)+'</span>':'')+'</span>'+
-          (e.place?'<span class="l3">'+esc(e.place)+'</span>':'');
+          (e.place?'<span class="l3">'+(it.dest?'From ':'')+esc(e.place)+'</span>':'')+
+          (it.dest?'<span class="l4">'+(estTxt?estTxt+' · ':'')+link+'</span>':'');
         var spare=Math.floor((it.h-it.minH)/18);
         if(e.notes&&spare>=1){var n=Math.min(spare,3);inner+='<span class="nt" style="-webkit-line-clamp:'+n+';line-clamp:'+n+'">'+esc(e.notes)+'</span>'}
       }
-      h+='<button type="button" class="ev'+(it.compact?' c':'')+'" data-id="'+esc(e.id)+'" aria-label="'+esc(e.title+", "+e.start+" to "+fmt(it.en))+'" style="top:'+top.toFixed(1)+'px;height:'+it.h.toFixed(1)+'px;left:'+left.toFixed(3)+'%;width:calc('+width.toFixed(3)+'% - 4px)">'+inner+'</button>';
+      h+='<div role="button" tabindex="0" class="ev t-'+t+(it.compact?' c':'')+'" data-id="'+esc(e.id)+'" data-type="'+t+'" aria-label="'+esc(e.title+", "+e.start+" to "+fmt(it.en))+'" style="top:'+top.toFixed(1)+'px;height:'+it.h.toFixed(1)+'px;left:'+left.toFixed(3)+'%;width:calc('+width.toFixed(3)+'% - 4px)">'+inner+'</div>';
     });
     h+='</div><div class="now" data-now="'+d.key+'" hidden></div></div>';
     sec.innerHTML=h;root.appendChild(sec);
@@ -409,7 +463,6 @@ function render(){
   var n=events.length;
   $("count").textContent=n?(n+(n===1?" event":" events")):"Nothing added yet · tap any time slot to add an event";
   $("clearBtn").style.visibility=n?"visible":"hidden";
-  document.querySelectorAll(".gap[data-a]").forEach(function(g){fillEstimate(g,g.dataset.a,g.dataset.b,+g.dataset.gap,g.dataset.travel==="1")});
   updateNow();updateBanner();
 }
 function updateNow(){
@@ -426,6 +479,7 @@ function setDay(k){
   document.querySelectorAll(".day").forEach(function(s){s.classList.toggle("active",s.dataset.day===k)});
   document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",String(t.dataset.day===k))});
 }
+$("legend").innerHTML=TYPES.map(function(t){return '<span class="t-'+t[0]+'"><i></i>'+t[1]+'</span>'}).join("")+'<span><i class="dash"></i>Estimated drive</span>';
 
 /* ---------- editor ---------- */
 function openEditor(id,preset){
@@ -439,6 +493,7 @@ function openEditor(id,preset){
   $("fStart").value=s;
   $("fEnd").value=e?e.end:(toMin(s)+60>=1440?"00:00":fmt(toMin(s)+60));
   $("fPlace").value=e?e.place:"";
+  $("fType").value=e?(e.type||""):"";
   $("fWho").value=e?(e.who||""):"";
   $("fNotes").value=e?e.notes:"";
   $("fErr").textContent="";
@@ -459,14 +514,13 @@ function saveEditor(){
     else if(em<=sm)err="End time needs to be after the start (use 00:00 for midnight).";
   }
   if(err){$("fErr").textContent=err;return}
-  var data={title:t,day:day,start:s,end:en,place:$("fPlace").value.trim(),who:$("fWho").value,notes:$("fNotes").value.trim()};
+  var data={title:t,day:day,start:s,end:en,place:$("fPlace").value.trim(),type:$("fType").value,who:$("fWho").value,notes:$("fNotes").value.trim()};
   if(editingId){var e=events.filter(function(x){return x.id===editingId})[0];if(e)Object.assign(e,data)}
   else{data.id=uid();events.push(data)}
   activeDay=day;save();closeEditor();render();
 }
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show")},2200)}
 
-/* ---------- share ---------- */
 function share(){
   encodePlan(events).then(function(code){
     var url=location.origin+location.pathname+"#p="+code;
@@ -532,11 +586,13 @@ $("dlg").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tag
 $("dlg").addEventListener("click",function(e){if(e.target===this)closeEditor()});
 $("fDay").addEventListener("change",function(){if(this.value==="fri"&&toMin($("fStart").value)<720){$("fStart").value="12:00";if(toMin($("fEnd").value)<=720&&$("fEnd").value!=="00:00")$("fEnd").value="13:00"}});
 $("tabs").addEventListener("click",function(e){var t=e.target.closest(".tab");if(t)setDay(t.dataset.day)});
+$("days").addEventListener("keydown",function(e){var ev=e.target.closest&&e.target.closest(".ev");if(ev&&(e.key==="Enter"||e.key===" ")&&e.target===ev){e.preventDefault();openEditor(ev.dataset.id)}});
 $("days").addEventListener("click",function(e){
+  if(e.target.closest("a"))return;
   var eb=e.target.closest("[data-early]");
   if(eb){early[eb.dataset.early]=!early[eb.dataset.early];render();return}
   var ev=e.target.closest(".ev");if(ev){openEditor(ev.dataset.id);return}
-  if(e.target.closest(".gap"))return;
+  if(e.target.closest(".jr"))return;
   var tl=e.target.closest(".tl");
   if(tl){
     var k=tl.dataset.day,L=layouts[k];
@@ -549,8 +605,8 @@ $("days").addEventListener("click",function(e){
 });
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&!$("dlg").open){updateNow();checkShared()}});
 setInterval(updateNow,30000);
-
 window.addEventListener("hashchange",function(){if(/[#&]p=/.test(location.hash))boot()});
+
 var n0=nowInfo();
 if(n0){var dd=DAYS.filter(function(d){return d.iso===n0.iso})[0];if(dd)activeDay=dd.key}
 boot();
