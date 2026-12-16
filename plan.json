@@ -172,5 +172,17 @@
     "notes": "Table for 4 at 20:45 · booked under Sammie Beaumont · end time approx",
     "who": "Both",
     "type": "food"
+  },
+  {
+    "id": "s9",
+    "day": "sat",
+    "start": "22:35",
+    "end": "00:00",
+    "title": "Cinema: Avengers: Doomsday",
+    "place": "Vue London Westfield (Shepherd's Bush), Ariel Way, London W12 7GF",
+    "notes": "Screen 10 (Laser) · seats H9 and H10 · ref WQGNF9W · runs until about 01:30",
+    "who": "Both",
+    "type": "other",
+    "walk": true
   }
 ]
