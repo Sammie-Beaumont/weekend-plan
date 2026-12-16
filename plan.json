@@ -222,7 +222,8 @@
     "start": "19:00",
     "end": "21:35",
     "title": "Pleam's flight, 21:35",
-    "place": "Heathrow Airport, Hounslow TW6",
+    "place": "Heathrow Terminal 2, Hounslow TW6 1EW",
+    "notes": "T2 most likely.",
     "who": "Pleam",
     "type": "travel",
     "walk": true
