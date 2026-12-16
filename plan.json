@@ -2,11 +2,11 @@
   {
     "id": "f1",
     "day": "fri",
-    "start": "14:00",
+    "start": "13:30",
     "end": "19:30",
     "title": "Drive to Reading",
     "place": "2 Southfarm Cottages, DL10 6HH",
-    "notes": "To Pleam's, Sherfield Close, Reading RG2 7HL. 5 hr 30 allowed. About 4 hr 45 without traffic (estimate).",
+    "notes": "To Pleam's, Sherfield Close, Reading RG2 7HL. 6 hr allowed for Friday traffic (5 hr minimum). About 4 hr 45 without traffic (estimate).",
     "who": "Sammie",
     "type": "travel"
   },
