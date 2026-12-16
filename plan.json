@@ -184,5 +184,47 @@
     "notes": "Table for 4 at 20:45 · booked under Sammie Beaumont · end time approx",
     "who": "Both",
     "type": "food"
+  },
+  {
+    "id": "u1",
+    "day": "sun",
+    "start": "10:00",
+    "end": "11:00",
+    "title": "Breakfast (maybe)",
+    "place": "Unit E, Distillery Wharf, Fulham Reach, London W6 9BF",
+    "who": "Both",
+    "type": "food",
+    "walk": true
+  },
+  {
+    "id": "u2",
+    "day": "sun",
+    "start": "13:00",
+    "end": "18:00",
+    "title": "Big Meet Up",
+    "who": "Both",
+    "type": "other"
+  },
+  {
+    "id": "u3",
+    "day": "sun",
+    "start": "18:00",
+    "end": "19:00",
+    "title": "Drive to Heathrow",
+    "place": "Hammersmith / Westfield, London",
+    "notes": "About 25 to 30 min without traffic (estimate).",
+    "who": "Both",
+    "type": "travel"
+  },
+  {
+    "id": "u4",
+    "day": "sun",
+    "start": "19:00",
+    "end": "21:35",
+    "title": "Pleam's flight, 21:35",
+    "place": "Heathrow Airport, Hounslow TW6",
+    "who": "Pleam",
+    "type": "travel",
+    "walk": true
   }
 ]
